@@ -43,10 +43,10 @@ public class AlertDaemon extends Thread {
             System.out.println("Alert : 데몬 스레드 실행 중");
             try {
                 Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             }
-            catch (InterruptedException e) {
-                throw new InterruptedException();
-            }
+        }
     }
 
 }
