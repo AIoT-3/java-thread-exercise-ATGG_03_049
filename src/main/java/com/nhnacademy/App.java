@@ -31,36 +31,51 @@ public class App
     public static void main(String[] args)
     {
         // TODO #1 counterHandlerA 객체를 생성합니다. 최대 카운트 값(countMaxSize)을 10으로 설정합니다.
-        CounterHandler counterHandlerA;
+        CounterHandler counterHandlerA = new CounterHandler(10);
         // TODO #2 threadA 생성 시 counterHandlerA 객체를 생성자 매개변수로 전달합니다.
-        Thread threadA = null;
+        Thread threadA = new Thread(counterHandlerA);
         // TODO #3 threadA의 이름을 'my-counter-A'로 설정합니다.
+        threadA.setName("my-counter-A");
 
-        log.debug("threadA 상태: {}", threadA.getState());
+        log.debug("threadA 상태: {}", threadA.getState()); // NEW가 뜨겠죠??
 
 
         // TODO #4 counterHandlerB 객체를 생성합니다. 최대 카운트 값(countMaxSize)을 10으로 설정합니다.
-        CounterHandler counterHandlerB;
+        CounterHandler counterHandlerB = new CounterHandler(10);
         // TODO #5 threadB 생성 시 counterHandlerB 객체를 생성자 매개변수로 전달합니다.
-        Thread threadB = null;
+        Thread threadB = new Thread(counterHandlerB);
         // TODO #6 threadB의 이름을 'my-counter-B'로 설정합니다.
+        threadB.setName("my-counter-B");
 
-        log.debug("threadB 상태: {}", threadB.getState());
+        log.debug("threadB 상태: {}", threadB.getState()); // 여기도 NEW가 뜰 것으로 예상
 
         // TODO #7 threadA의 start() 메서드를 호출하여 스레드를 실행합니다.
-
+        threadA.start();
 
         // TODO #8 threadA 작업이 완료될 때까지 메인 스레드가 대기하도록 합니다.
+        try {
+            threadA.join();
+        }
+        catch (InterruptedException e) {
+            throw new RuntimeException();
+        }
 
-        log.debug("threadA 상태: {}", threadA.getState());
+        log.debug("threadA 상태: {}", threadA.getState()); // threadA의 작업이 모두 종료된 후에라야 이 줄이 실행됨
 
         // TODO #9 threadB의 start() 메서드를 호출하여 스레드를 실행합니다.
+        threadB.start();
 
         // TODO #10 threadB 작업이 완료될 때까지 메인 스레드가 대기하도록 합니다.
+        try {
+            threadB.join();
+        }
+        catch (InterruptedException e) {
+            throw new RuntimeException();
+        }
 
-        log.debug("threadB 상태: {}", threadB.getState());
+        log.debug("threadB 상태: {}", threadB.getState()); // threadA와 마찬가지. threadB가 모두 종료된 후에야 이 줄이 실행됨
 
         // TODO #11 'Application exit!' 메시지를 출력합니다.
-
+        log.debug("Application exit!");
     }
 }
