@@ -31,17 +31,27 @@ public class CounterHandler implements Runnable  {
      */
     public CounterHandler(long countMaxSize, Object monitor) {
         // TODO #4 countMaxSize가 0 이하이거나 monitor 객체가 null이면 IllegalArgumentException을 발생시킵니다.
-
+        if (countMaxSize <= 0 || monitor == null) {
+            throw new IllegalArgumentException("오류 : 카운트가 0이하이거나, 또는, 모니터 객체를 찾지 못한 상태입니다.");
+        }
 
         // TODO #5 countMaxSize, count, monitor 변수를 초기화합니다.
-
+        this.countMaxSize = countMaxSize;
+        count = 0;
+        this.monitor = monitor; // 이걸 이렇게 초기화한다고...? 문법적으로 안 될 이유는 없긴 하지만... 어떤 역할인지 모르겠음.
     }
 
     @Override
     public void run() {
         // TODO #6 Thread에 의해서 run() 메서드가 호출되면 무한 대기합니다. monitor 객체를 이용해서 구현하세요
         // monitor는 여러 Thread가 동시에 접근할 수 없도록 접근을 제어해야 합니다.
-
+        synchronized (monitor) {
+            try {
+                monitor.wait();
+            } catch (InterruptedException e) {
+                throw new RuntimeException();
+            }
+        }
 
         do {
             try {
